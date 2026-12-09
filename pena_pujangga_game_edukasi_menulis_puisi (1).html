@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pena Pujangga: Petualangan Menulis Puisi Kreatif</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Cinzel, & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: {
+              50: '#fdfbf7',
+              100: '#f7f2e7',
+              200: '#ede2ce',
+              300: '#dfcca9',
+              400: '#cdb080',
+              800: '#4a3a29',
+              900: '#2d2217'
+            },
+            ink: {
+              navy: '#1b2a4a',
+              burgundy: '#5c1d24',
+              gold: '#c59b27',
+              terracotta: '#b85d36'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            title: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f7f2e7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cdb080;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b85d36;
+    }
+
+    /* Vintage Paper Background Pattern */
+    .bg-parchment-texture {
+      background-color: #f7f2e7;
+      background-image: radial-gradient(#dfcca9 0.75px, transparent 0.75px), radial-gradient(#dfcca9 0.75px, #f7f2e7 0.75px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+
+    .poetry-card {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f4ebd9 100%);
+      box-shadow: 0 10px 30px rgba(45, 34, 23, 0.15), inset 0 0 40px rgba(223, 204, 169, 0.4);
+      border: 2px solid #cdb080;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 15px rgba(197, 155, 39, 0.4); }
+      50% { box-shadow: 0 0 25px rgba(197, 155, 39, 0.8); }
+    }
+    .badge-glow {
+      animation: pulse-glow 3s infinite ease-in-out;
+    }
+
+    /* Certificate Print Style */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-certificate-area, #print-certificate-area * {
+        visibility: visible;
+      }
+      #print-certificate-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-parchment-texture text-parchment-900 font-sans min-h-screen flex flex-col justify-between selection:bg-ink-gold selection:text-white">
+
+  <!-- TOP HEADER / NAV BAR -->
+  <header class="bg-ink-navy text-parchment-100 shadow-lg border-b-4 border-ink-gold sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-ink-gold flex items-center justify-center text-ink-navy text-xl shadow">
+          <i class="fa-solid font-serif fa-feather-pointed"></i>
+        </div>
+        <div>
+          <h1 class="font-title text-lg md:text-xl font-bold tracking-wider text-ink-gold">Pena Pujangga</h1>
+          <p class="text-xs text-parchment-300">Menulis Puisi Kreatif • SMA Kelas XI (Fase F)</p>
+        </div>
+      </div>
+
+      <!-- Player Info & Stats (Visible after start) -->
+      <div id="nav-player-stats" class="hidden flex items-center space-x-4 md:space-x-6 text-sm">
+        <div class="flex items-center space-x-2 bg-parchment-900/40 px-3 py-1.5 rounded-lg border border-parchment-400/30">
+          <i class="fa-solid fa-user-graduate text-ink-gold"></i>
+          <span id="nav-student-name" class="font-semibold truncate max-w-[120px] md:max-w-[180px]">Siswa</span>
+        </div>
+        <div class="flex items-center space-x-2 bg-ink-burgundy/80 px-3 py-1.5 rounded-lg border border-ink-gold/40 text-amber-200">
+          <i class="fa-solid fa-star text-ink-gold"></i>
+          <span class="font-bold"><span id="nav-score">0</span> XP</span>
+        </div>
+        <button id="btn-sound-toggle" onclick="toggleSound()" class="text-parchment-200 hover:text-ink-gold transition p-1" title="Matikan/Hidupkan Suara">
+          <i id="sound-icon" class="fa-solid fa-volume-high text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-5xl mx-auto px-4 py-6 flex-grow w-full">
+
+    <!-- AUDIO PLAYER HELPERS -->
+    <script>
+      // Web Audio API Sound Synthesizer (No external audio file dependencies)
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function toggleSound() {
+        soundEnabled = !soundEnabled;
+        const icon = document.getElementById('sound-icon');
+        if (soundEnabled) {
+          icon.className = 'fa-solid fa-volume-high text-lg';
+          playSound('click');
+        } else {
+          icon.className = 'fa-solid fa-volume-xmark text-lg text-red-400';
+        }
+      }
+
+      function playSound(type) {
+        if (!soundEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          const now = ctx.currentTime;
+
+          if (type === 'click') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(400, now);
+            osc.frequency.exponentialRampToValueAtTime(800, now + 0.05);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.05);
+          } else if (type === 'correct') {
+            const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+            notes.forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+              gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.2);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + idx * 0.08);
+              osc.stop(now + idx * 0.08 + 0.2);
+            });
+          } else if (type === 'wrong') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === 'complete') {
+            const chord = [440, 554.37, 659.25, 880]; // A major chord
+            chord.forEach((freq) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              gain.gain.setValueAtTime(0.15, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.8);
+            });
+          }
+        } catch(e) {
+          console.log("Audio not supported or restricted");
+        }
+      }
+    </script>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-20 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- SCREEN 0: WELCOME & REGISTRATION -->
+    <section id="screen-welcome" class="block">
+      <div class="poetry-card rounded-2xl p-6 md:p-10 max-w-2xl mx-auto my-4 text-center relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-32 h-32 bg-ink-gold/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="inline-block p-4 bg-ink-navy/10 rounded-full text-ink-navy mb-4">
+          <i class="fa-solid fa-book-open-reader text-4xl text-ink-burgundy"></i>
+        </div>
+
+        <h2 class="font-title text-2xl md:text-3xl font-bold text-ink-navy mb-2">Selamat Datang, Pujangga Muda!</h2>
+        <p class="text-parchment-800 text-sm md:text-base mb-6 leading-relaxed">
+          Jelajahi dunia rimba kata, kuasai keindahan diksi, petik keajaiban majas, dan ciptakan karya puisi terindah milikmu dalam <b>Pena Pujangga</b>.
+        </p>
+
+        <!-- Form Input -->
+        <form onsubmit="startAdventure(event)" class="space-y-4 max-w-md mx-auto text-left bg-white/70 p-5 rounded-xl border border-parchment-300 shadow-sm">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-parchment-800 mb-1">Nama Lengkap Pujangga</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-parchment-400"><i class="fa-solid fa-pen-nib"></i></span>
+              <input type="text" id="input-student-name" required placeholder="Contoh: Andi Muhammad Farhan"
+                class="w-full pl-10 pr-4 py-2.5 bg-parchment-50 border border-parchment-400 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink-gold">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-parchment-800 mb-1">Kelas / Rombel (Fase F)</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-parchment-400"><i class="fa-solid fa-school"></i></span>
+              <input type="text" id="input-student-class" required placeholder="Contoh: XI IPA 1 / Fase F"
+                class="w-full pl-10 pr-4 py-2.5 bg-parchment-50 border border-parchment-400 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink-gold">
+            </div>
+          </div>
+
+          <!-- Petunjuk Singkat -->
+          <div class="bg-amber-50 p-3 rounded-lg border border-amber-200 text-xs text-amber-900 space-y-1">
+            <div class="font-bold text-ink-burgundy flex items-center gap-1.5"><i class="fa-solid fa-compass"></i> Misi Pembelajaran:</div>
+            <ul class="list-disc list-inside space-y-0.5 text-parchment-800">
+              <li><b>Level 1:</b> Pemilahan Diksi Puitis & Imaji Pengindraan</li>
+              <li><b>Level 2:</b> Tantangan Majas & Puisi Rumpang</li>
+              <li><b>Level 3:</b> Studio Menulis & Penerbitan Sertifikat Karya</li>
+            </ul>
+          </div>
+
+          <button type="submit" onclick="playSound('click')"
+            class="w-full py-3.5 px-6 bg-ink-burgundy hover:bg-red-900 text-amber-100 font-bold rounded-xl shadow-lg transition duration-200 flex items-center justify-center space-x-2 text-base">
+            <span>Mulai Petualangan</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- GAME LEVEL PROGRESS BAR (Visible during level 1-3) -->
+    <div id="level-progress-bar" class="hidden mb-6 bg-white/80 p-3 rounded-xl border border-parchment-300 shadow-sm flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <span id="level-badge" class="px-2.5 py-1 bg-ink-navy text-ink-gold font-bold text-xs rounded-md uppercase tracking-wider">Level 1</span>
+        <span id="level-title-text" class="font-title text-sm font-bold text-parchment-900">Hutan Diksi & Imaji</span>
+      </div>
+      <div class="flex items-center space-x-1 text-xs">
+        <span class="step-indicator w-7 h-7 rounded-full flex items-center justify-center font-bold bg-ink-gold text-ink-navy">1</span>
+        <span class="w-4 h-0.5 bg-parchment-300"></span>
+        <span class="step-indicator w-7 h-7 rounded-full flex items-center justify-center font-bold bg-parchment-200 text-parchment-400">2</span>
+        <span class="w-4 h-0.5 bg-parchment-300"></span>
+        <span class="step-indicator w-7 h-7 rounded-full flex items-center justify-center font-bold bg-parchment-200 text-parchment-400">3</span>
+      </div>
+    </div>
+
+
+    <!-- SCREEN 1: LEVEL 1 - HUTAN DIKSI & IMAJI -->
+    <section id="screen-level1" class="hidden space-y-6">
+      
+      <!-- SUB-PHASE 1A: PILIH DIKSI PUITIS -->
+      <div id="lvl1-phaseA" class="block">
+        <div class="poetry-card p-5 md:p-8 rounded-2xl">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-parchment-300 pb-4 mb-5">
+            <div>
+              <h3 class="font-title text-xl font-bold text-ink-burgundy flex items-center gap-2">
+                <i class="fa-solid fa-tree"></i> Bagian 1A: Hutan Pemilihan Diksi
+              </h3>
+              <p class="text-xs md:text-sm text-parchment-800">
+                Pilihlah kata yang bernilai <b>Diksi Puitis / Konotatif</b> untuk dimasukkan ke kantong pujangga! (Hindari kata biasa/denotatif).
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-parchment-800 block">Terkumpul</span>
+              <span id="lvl1A-counter" class="font-bold text-lg text-ink-navy">0 / 6 Diksi</span>
+            </div>
+          </div>
+
+          <!-- Word Cards Grid -->
+          <div id="lvl1A-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-6">
+            <!-- Dynamic Buttons Generated via JS -->
+          </div>
+
+          <!-- Bottom Action -->
+          <div class="flex justify-end">
+            <button id="btn-lvl1A-next" onclick="finishLvl1A()" disabled
+              class="opacity-50 cursor-not-allowed py-2.5 px-6 bg-ink-navy text-parchment-100 font-bold rounded-xl shadow transition flex items-center gap-2 text-sm">
+              <span>Lanjut ke Klasifikasi Imaji</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PHASE 1B: KLASIFIKASI IMAJI (PENGINDRAN) -->
+      <div id="lvl1-phaseB" class="hidden">
+        <div class="poetry-card p-5 md:p-8 rounded-2xl">
+          <div class="border-b border-parchment-300 pb-4 mb-5">
+            <h3 class="font-title text-xl font-bold text-ink-burgundy flex items-center gap-2">
+              <i class="fa-solid fa-eye"></i> Bagian 1B: Lembah Pengindraan (Imaji)
+            </h3>
+            <p class="text-xs md:text-sm text-parchment-800">
+              Klasifikasikan kalimat bait berikut sesuai dengan jenis **Imaji Pengindraan** yang paling dominan!
+            </p>
+          </div>
+
+          <!-- Current Question Card -->
+          <div class="bg-white/90 p-5 rounded-xl border border-parchment-400 shadow-sm mb-6 text-center">
+            <span class="text-xs font-bold tracking-widest text-ink-gold uppercase block mb-1">Tantangan Imaji <span id="imaji-curr-num">1</span> dari 4</span>
+            <p id="imaji-quote" class="font-serif italic text-lg md:text-xl text-ink-navy py-4 font-semibold">
+              "Deru ombak menghempas batu karang memecah sunyi..."
+            </p>
+          </div>
+
+          <!-- Options -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+            <button onclick="checkImajiAnswer('visual')" class="btn-imaji p-4 bg-parchment-50 hover:bg-ink-gold/20 border-2 border-parchment-300 hover:border-ink-gold rounded-xl font-bold text-ink-navy flex items-center justify-center space-x-2 transition">
+              <i class="fa-solid fa-eye text-xl text-amber-700"></i>
+              <span>Imaji Penglihatan (Visual)</span>
+            </button>
+            <button onclick="checkImajiAnswer('auditori')" class="btn-imaji p-4 bg-parchment-50 hover:bg-ink-gold/20 border-2 border-parchment-300 hover:border-ink-gold rounded-xl font-bold text-ink-navy flex items-center justify-center space-x-2 transition">
+              <i class="fa-solid fa-ear-listen text-xl text-blue-700"></i>
+              <span>Imaji Pendengaran (Auditori)</span>
+            </button>
+            <button onclick="checkImajiAnswer('perasaan')" class="btn-imaji p-4 bg-parchment-50 hover:bg-ink-gold/20 border-2 border-parchment-300 hover:border-ink-gold rounded-xl font-bold text-ink-navy flex items-center justify-center space-x-2 transition">
+              <i class="fa-solid fa-heart-pulse text-xl text-rose-700"></i>
+              <span>Imaji Perasaan/Hati (Taktil/Emosional)</span>
+            </button>
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="imaji-feedback" class="hidden p-3 rounded-lg text-sm mb-4 text-center font-semibold"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: LEVEL 2 - LEMBAH MAJAS -->
+    <section id="screen-level2" class="hidden space-y-6">
+      <!-- SUB-PHASE 2A: CARD MATCHING MAJAS -->
+      <div id="lvl2-phaseA" class="block">
+        <div class="poetry-card p-5 md:p-8 rounded-2xl">
+          <div class="border-b border-parchment-300 pb-4 mb-5 flex flex-col md:flex-row justify-between md:items-center">
+            <div>
+              <h3 class="font-title text-xl font-bold text-ink-burgundy flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Level 2A: Kuis Kartu Gaya Bahasa (Majas)
+              </h3>
+              <p class="text-xs md:text-sm text-parchment-800">
+                Tentukan jenis Majas yang terkandung dalam baris puisi berikut ini!
+              </p>
+            </div>
+            <div class="mt-2 md:mt-0 bg-ink-navy/10 px-3 py-1 rounded-lg text-xs font-bold text-ink-navy">
+              Soal <span id="majas-curr-index">1</span> / 4
+            </div>
+          </div>
+
+          <div class="bg-white/90 p-6 rounded-xl border border-parchment-400 shadow-sm text-center mb-6">
+            <span class="text-xs font-bold text-parchment-400 uppercase tracking-widest block mb-2">Potongan Baris Puisi</span>
+            <blockquote id="majas-quote-text" class="font-serif italic text-xl text-ink-burgundy font-bold">
+              "Angin malam berbisik lembut menyampaikan salam kerinduan..."
+            </blockquote>
+          </div>
+
+          <!-- Options Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+            <button onclick="checkMajasAnswer('personifikasi')" class="p-4 bg-parchment-50 hover:bg-amber-100 border-2 border-parchment-300 rounded-xl text-left font-bold text-ink-navy transition">
+              <div class="text-xs text-ink-gold uppercase tracking-wider">A. Personifikasi</div>
+              <div class="text-xs text-parchment-800 font-normal mt-0.5">Menggambarkan benda mati seolah bernyawa/berperilaku manusia.</div>
+            </button>
+            <button onclick="checkMajasAnswer('metafora')" class="p-4 bg-parchment-50 hover:bg-amber-100 border-2 border-parchment-300 rounded-xl text-left font-bold text-ink-navy transition">
+              <div class="text-xs text-ink-gold uppercase tracking-wider">B. Metafora</div>
+              <div class="text-xs text-parchment-800 font-normal mt-0.5">Pembandingan langsung tanpa kata pembanding (kiasan).</div>
+            </button>
+            <button onclick="checkMajasAnswer('hiperbola')" class="p-4 bg-parchment-50 hover:bg-amber-100 border-2 border-parchment-300 rounded-xl text-left font-bold text-ink-navy transition">
+              <div class="text-xs text-ink-gold uppercase tracking-wider">C. Hiperbola</div>
+              <div class="text-xs text-parchment-800 font-normal mt-0.5">Ungkapan berlebihan yang melampaui kenyataan.</div>
+            </button>
+            <button onclick="checkMajasAnswer('simile')" class="p-4 bg-parchment-50 hover:bg-amber-100 border-2 border-parchment-300 rounded-xl text-left font-bold text-ink-navy transition">
+              <div class="text-xs text-ink-gold uppercase tracking-wider">D. Simile</div>
+              <div class="text-xs text-parchment-800 font-normal mt-0.5">Pembandingan eksplisit dengan kata puitis (bagai, ibarat, seperti).</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PHASE 2B: PUISI RUMPANG MAJAS -->
+      <div id="lvl2-phaseB" class="hidden">
+        <div class="poetry-card p-5 md:p-8 rounded-2xl">
+          <div class="border-b border-parchment-300 pb-4 mb-5">
+            <h3 class="font-title text-xl font-bold text-ink-burgundy flex items-center gap-2">
+              <i class="fa-solid fa-puzzle-piece"></i> Level 2B: Melengkapi Puisi Rumpang
+            </h3>
+            <p class="text-xs md:text-sm text-parchment-800">
+              Pilihlah frasa majas yang paling tepat untuk melengkapi bagian baris puisi yang rumpang di bawah ini!
+            </p>
+          </div>
+
+          <div class="bg-amber-50/80 p-6 rounded-xl border border-amber-300 font-serif text-lg leading-relaxed text-ink-navy mb-6">
+            <p>Di ujung senja yang mulai temaram,</p>
+            <p class="py-2">
+              Lautan duka <span id="rumpang-target" class="font-bold underline decoration-ink-burgundy text-ink-burgundy bg-amber-200/60 px-3 py-1 rounded">[ ... PILIH FRASA MAJAS ... ]</span> jiwa yang kelam.
+            </p>
+            <p>Rembulan tersenyum menatap langkahku yang ragu.</p>
+          </div>
+
+          <!-- Options -->
+          <div id="rumpang-options-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+            <!-- Generated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: STUDIO PUJANGGA (STUDIO MENULIS PUISI TERBIMBING) -->
+    <section id="screen-level3" class="hidden space-y-6">
+      <div class="poetry-card p-5 md:p-8 rounded-2xl">
+        <div class="border-b border-parchment-300 pb-4 mb-5 flex flex-col md:flex-row justify-between md:items-center gap-2">
+          <div>
+            <h3 class="font-title text-2xl font-bold text-ink-navy flex items-center gap-2">
+              <i class="fa-solid fa-feather"></i> Studio Pujangga: Menulis Puisi Kreatif
+            </h3>
+            <p class="text-xs md:text-sm text-parchment-800">
+              Rangkailah puisi 3 bait milikmu dengan memadukan tema, pilihan diksi puitis, dan gaya bahasa yang telah kamu kuasai!
+            </p>
+          </div>
+          <span class="px-3 py-1 bg-ink-gold text-ink-navy font-bold text-xs rounded-full shadow self-start md:self-auto">
+            <i class="fa-solid fa-sparkles"></i> Tahap Penulisan Terbimbing
+          </span>
+        </div>
+
+        <!-- Step 1: Select Theme -->
+        <div class="mb-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-parchment-800 mb-2">1. Pilih Tema & Suasana Puisi</label>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+            <button onclick="setPoemTheme('Alam & Sunyi')" class="btn-theme p-3 rounded-xl border-2 border-parchment-300 bg-white text-left hover:border-ink-gold transition font-bold text-xs md:text-sm text-ink-navy">
+              <i class="fa-solid fa-mountain-sun text-emerald-700 block text-lg mb-1"></i>
+              Alam & Sunyi
+            </button>
+            <button onclick="setPoemTheme('Pemuda & Perjuangan')" class="btn-theme p-3 rounded-xl border-2 border-parchment-300 bg-white text-left hover:border-ink-gold transition font-bold text-xs md:text-sm text-ink-navy">
+              <i class="fa-solid fa-fire text-orange-600 block text-lg mb-1"></i>
+              Pemuda & Perjuangan
+            </button>
+            <button onclick="setPoemTheme('Rindu & Waktu')" class="btn-theme p-3 rounded-xl border-2 border-parchment-300 bg-white text-left hover:border-ink-gold transition font-bold text-xs md:text-sm text-ink-navy">
+              <i class="fa-solid fa-hourglass-half text-amber-600 block text-lg mb-1"></i>
+              Rindu & Waktu
+            </button>
+            <button onclick="setPoemTheme('Renungan Jiwa')" class="btn-theme p-3 rounded-xl border-2 border-parchment-300 bg-white text-left hover:border-ink-gold transition font-bold text-xs md:text-sm text-ink-navy">
+              <i class="fa-solid fa-moon text-indigo-700 block text-lg mb-1"></i>
+              Renungan Jiwa
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Diksi & Majas Bank -->
+        <div class="mb-6 bg-amber-50/70 p-4 rounded-xl border border-amber-200">
+          <div class="text-xs font-bold text-ink-burgundy uppercase tracking-wider mb-2 flex items-center justify-between">
+            <span><i class="fa-solid fa-box-archive"></i> Bank Diksi & Majas Hasil Petualanganmu:</span>
+            <span class="text-parchment-800 font-normal text-[11px]">Klik kata di bawah untuk menyisipkan ke bait aktif</span>
+          </div>
+          <div id="quick-word-chips" class="flex flex-wrap gap-1.5">
+            <!-- Generated dynamically -->
+          </div>
+        </div>
+
+        <!-- Poem Builder Tabs & Text Areas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Editor Form -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-parchment-800 mb-1">Judul Puisi</label>
+              <input type="text" id="poem-title" oninput="updatePoemPreview()" placeholder="Tuliskan judul puisi indahmu di sini..."
+                class="w-full px-4 py-2 bg-white border border-parchment-400 rounded-lg text-sm font-bold font-serif text-ink-navy focus:outline-none focus:ring-2 focus:ring-ink-gold">
+            </div>
+
+            <!-- Bait 1 -->
+            <div>
+              <label class="block text-xs font-bold text-parchment-800 mb-1 flex justify-between">
+                <span>Bait 1: Pembuka / Suasana (2-4 Baris)</span>
+                <span class="text-ink-gold font-normal">Fokus: Diksi & Imaji</span>
+              </label>
+              <textarea id="poem-bait1" oninput="updatePoemPreview()" rows="3" placeholder="Tuliskan bait pertama...&#10;Contoh: Di bawah naungan langit sore yang meredup,&#10;Angin berbisik pelan menyampaikan pesan sunyi."
+                class="w-full p-3 bg-white border border-parchment-400 rounded-lg text-sm font-serif text-parchment-900 focus:outline-none focus:ring-2 focus:ring-ink-gold"></textarea>
+            </div>
+
+            <!-- Bait 2 -->
+            <div>
+              <label class="block text-xs font-bold text-parchment-800 mb-1 flex justify-between">
+                <span>Bait 2: Gelombang Emosi & Majas (2-4 Baris)</span>
+                <span class="text-ink-gold font-normal">Fokus: Majas Personifikasi/Metafora</span>
+              </label>
+              <textarea id="poem-bait2" oninput="updatePoemPreview()" rows="3" placeholder="Tuliskan bait kedua...&#10;Contoh: Waktu berlari kencang tanpa pernah menoleh,&#10;Menyimpan jejak kenangan dalam samudra duka."
+                class="w-full p-3 bg-white border border-parchment-400 rounded-lg text-sm font-serif text-parchment-900 focus:outline-none focus:ring-2 focus:ring-ink-gold"></textarea>
+            </div>
+
+            <!-- Bait 3 -->
+            <div>
+              <label class="block text-xs font-bold text-parchment-800 mb-1 flex justify-between">
+                <span>Bait 3: Penutup & Harapan (2-4 Baris)</span>
+                <span class="text-ink-gold font-normal">Fokus: Kesimpulan & Amanat</span>
+              </label>
+              <textarea id="poem-bait3" oninput="updatePoemPreview()" rows="3" placeholder="Tuliskan bait ketiga...&#10;Contoh: Namun di balik gulita masih ada berkas cahaya,&#10;Menuntun langkahku menuju fajar harapan baru."
+                class="w-full p-3 bg-white border border-parchment-400 rounded-lg text-sm font-serif text-parchment-900 focus:outline-none focus:ring-2 focus:ring-ink-gold"></textarea>
+            </div>
+          </div>
+
+          <!-- Live Vintage Card Preview -->
+          <div class="flex flex-col">
+            <label class="block text-xs font-bold uppercase tracking-wider text-parchment-800 mb-1">Pratinjau Puisi Digital (Live Preview)</label>
+            <div id="poem-preview-card" class="poetry-card flex-grow p-6 rounded-xl border-2 border-ink-gold/60 flex flex-col justify-between relative shadow-md">
+              <div class="text-center border-b border-parchment-300 pb-3 mb-4">
+                <span id="preview-theme-tag" class="text-[10px] font-bold tracking-widest text-ink-gold uppercase block">TEMA: ALAM & SUNYI</span>
+                <h4 id="preview-title" class="font-title text-xl font-bold text-ink-burgundy mt-1">Judul Puisi Anda</h4>
+                <p id="preview-author" class="text-xs italic text-parchment-800 mt-0.5">Karya: Nama Pujangga</p>
+              </div>
+
+              <div class="space-y-4 font-serif text-sm md:text-base leading-relaxed text-ink-navy italic text-center flex-grow flex flex-col justify-center py-2">
+                <p id="preview-b1" class="whitespace-pre-line text-slate-800">Bait 1 akan muncul di sini...</p>
+                <p id="preview-b2" class="whitespace-pre-line text-slate-800">Bait 2 akan muncul di sini...</p>
+                <p id="preview-b3" class="whitespace-pre-line text-slate-800">Bait 3 akan muncul di sini...</p>
+              </div>
+
+              <div class="pt-3 border-t border-parchment-300/60 flex justify-between items-center text-[11px] text-parchment-800">
+                <span>Pena Pujangga Digital • SMA XI</span>
+                <span id="preview-date">2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finish Button -->
+        <div class="mt-8 pt-4 border-t border-parchment-300 flex justify-end">
+          <button onclick="finishPoemCreation()"
+            class="py-3 px-8 bg-ink-burgundy hover:bg-red-900 text-amber-100 font-bold rounded-xl shadow-lg transition flex items-center gap-2 text-base">
+            <i class="fa-solid fa-award text-ink-gold"></i>
+            <span>Terbitkan Puisi & Lihat Sertifikat</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: HALAMAN KELULUSAN, GALERI KARYA & SERTIFIKAT DIGITAL -->
+    <section id="screen-certificate" class="hidden space-y-6">
+      <!-- Certificate Display Box -->
+      <div id="print-certificate-area" class="poetry-card p-6 md:p-10 rounded-2xl border-4 border-ink-gold relative overflow-hidden shadow-2xl">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-ink-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Header Certificate -->
+        <div class="text-center border-b-2 border-ink-gold/40 pb-6 mb-6">
+          <div class="inline-block p-3 bg-ink-navy text-ink-gold rounded-full mb-2">
+            <i class="fa-solid fa-scroll text-3xl"></i>
+          </div>
+          <h2 class="font-title text-2xl md:text-3xl font-black text-ink-navy tracking-wide">SERTIFIKAT KELULUSAN PUJANGGA</h2>
+          <p class="text-xs md:text-sm font-semibold text-ink-burgundy uppercase tracking-widest mt-1">
+            Program Digital Pembelajaran Bahasa Indonesia • Fase F Kelas XI
+          </p>
+        </div>
+
+        <!-- Body Certificate -->
+        <div class="text-center space-y-4 max-w-2xl mx-auto">
+          <p class="text-xs text-parchment-800 uppercase tracking-wider font-bold">Diberikan Kepada Pujangga Muda:</p>
+          <h3 id="cert-student-name" class="font-title text-2xl md:text-4xl font-bold text-ink-navy underline decoration-ink-gold underline-offset-8">
+            Nama Siswa
+          </h3>
+          <p id="cert-student-class" class="text-sm font-semibold text-parchment-800">Kelas: XI IPA 1</p>
+
+          <p class="text-sm text-parchment-900 leading-relaxed pt-2">
+            Telah berhasil menyelesaikan seluruh tantangan penulisan puisi dalam game edukasi <b>"Pena Pujangga"</b> dengan total raihan 
+            <span id="cert-total-score" class="font-bold text-ink-burgundy text-lg">0 XP</span> dan meraih gelar lencana prestisius.
+          </p>
+
+          <!-- Badges Earned Container -->
+          <div class="py-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-parchment-800 block mb-3">Lencana Keahlian yang Diraih:</span>
+            <div id="cert-badges-grid" class="flex flex-wrap justify-center gap-3">
+              <!-- Dynamically Populated Badges -->
+            </div>
+          </div>
+
+          <!-- Poem Display Inside Certificate -->
+          <div class="bg-white/80 p-6 rounded-xl border border-parchment-400 shadow-inner text-left font-serif my-4">
+            <div class="text-center border-b border-parchment-300 pb-2 mb-4">
+              <h4 id="cert-poem-title" class="font-title text-xl font-bold text-ink-burgundy">Judul Puisi Karya</h4>
+              <span id="cert-poem-theme" class="text-xs text-ink-gold font-sans font-bold uppercase">Tema: Alam</span>
+            </div>
+            <div id="cert-poem-text" class="space-y-3 italic text-sm md:text-base leading-relaxed text-ink-navy text-center">
+              <!-- Full Poem lines -->
+            </div>
+          </div>
+
+          <!-- Automated Feedback Analysis Box -->
+          <div class="no-print bg-amber-50 p-4 rounded-xl border border-amber-200 text-left text-xs space-y-1.5">
+            <div class="font-bold text-ink-navy flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass-chart text-ink-gold text-sm"></i>
+              <span>Analisis Otomatis Karya Puisi Anda:</span>
+            </div>
+            <p id="analysis-feedback-text" class="text-parchment-900 leading-relaxed">
+              Puisi Anda memiliki struktur yang lengkap (3 bait), memuat variasi diksi puitis dan majas yang selaras dengan tema.
+            </p>
+          </div>
+        </div>
+
+        <!-- Footer Signatures -->
+        <div class="mt-8 pt-6 border-t border-parchment-300 flex justify-between items-end text-xs text-parchment-800">
+          <div>
+            <p class="font-bold">Dinas Pendidikan Prov. Sulsel</p>
+            <p class="text-[10px] text-parchment-400">10.000 Karya Digital Guru 2026</p>
+          </div>
+          <div class="text-center">
+            <div class="font-serif italic font-bold text-ink-navy text-sm mb-1">Pena Pujangga Engine</div>
+            <p class="border-t border-parchment-400 pt-0.5">Sistem Evaluasi Mandiri</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons (No-print) -->
+      <div class="no-print flex flex-wrap justify-center gap-3 py-4">
+        <button onclick="window.print()"
+          class="py-3 px-6 bg-ink-navy hover:bg-slate-900 text-amber-100 font-bold rounded-xl shadow transition flex items-center gap-2 text-sm">
+          <i class="fa-solid fa-print"></i>
+          <span>Unduh / Cetak Sertifikat PDF</span>
+        </button>
+
+        <button onclick="copyPoemText()"
+          class="py-3 px-6 bg-ink-gold hover:bg-amber-600 text-ink-navy font-bold rounded-xl shadow transition flex items-center gap-2 text-sm">
+          <i class="fa-solid fa-copy"></i>
+          <span>Salin Teks Puisi</span>
+        </button>
+
+        <button onclick="resetGame()"
+          class="py-3 px-6 bg-parchment-200 hover:bg-parchment-300 text-parchment-900 font-bold rounded-xl border border-parchment-400 shadow transition flex items-center gap-2 text-sm">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>Main lagi</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink-navy text-parchment-300 text-xs py-4 border-t-2 border-ink-gold no-print">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2 text-center md:text-left">
+      <p>© 2026 Game Edukasi Bahasa Indonesia • Fase F SMA Kelas XI (Menulis Puisi)</p>
+      <p class="text-ink-gold font-semibold">Program 10.000 Karya Digital Guru Sulsel 2026</p>
+    </div>
+  </footer>
+
+
+  <!-- JAVASCRIPT GAME ENGINE LOGIC -->
+  <script>
+    // GAME STATE OBJECT
+    const gameState = {
+      studentName: '',
+      studentClass: '',
+      score: 0,
+      currentLevel: 1,
+      collectedDiksi: [],
+      collectedMajas: [],
+      imajiAnswered: 0,
+      majasAnswered: 0,
+      poemTheme: 'Alam & Sunyi',
+      poemTitle: '',
+      bait1: '',
+      bait2: '',
+      bait3: '',
+      badges: []
+    };
+
+    // LEVEL 1A DATA: DIKSI DATA
+    const diksiBank = [
+      { text: "Lembayung Senja", puitis: true },
+      { text: "Makan Nasi", puitis: false },
+      { text: "Cakrawala", puitis: true },
+      { text: "Sepeda Motor", puitis: false },
+      { text: "Deru Gemuruh", puitis: true },
+      { text: "Kipas Angin", puitis: false },
+      { text: "Kelam Sakral", puitis: true },
+      { text: "Buku Tulis", puitis: false },
+      { text: "Rintik Gerimis", puitis: true },
+      { text: "Jalan Raya", puitis: false },
+      { text: "Seberkas Cahaya", puitis: true },
+      { text: "Sepatu Hitam", puitis: false }
+    ];
+
+    // LEVEL 1B DATA: IMAJI DATA
+    const imajiQuestions = [
+      {
+        quote: "Deru ombak menghempas batu karang memecah sunyi malam...",
+        type: "auditori",
+        hint: "Fokus pada pengindraan telinga/suara (deru & memecah sunyi)."
+      },
+      {
+        quote: "Daun-daun jingga menguning bertaburan di atas tanah basah...",
+        type: "visual",
+        hint: "Fokus pada pengindraan mata/warna (jingga, menguning)."
+      },
+      {
+        quote: "Hatiku remuk dihantam rasa kesepian yang teramat dalam...",
+        type: "perasaan",
+        hint: "Fokus pada pengindraan emosi/batin (remuk, kesepian)."
+      },
+      {
+        quote: "Gemericik air sungai mengalir jernih di balik lembah...",
+        type: "auditori",
+        hint: "Fokus pada pengindraan telinga (gemericik)."
+      }
+    ];
+
+    // LEVEL 2A DATA: MAJAS DATA
+    const majasQuestions = [
+      {
+        quote: "Angin malam berbisik lembut menyampaikan salam kerinduan.",
+        answer: "personifikasi",
+        explanation: "Angin (benda mati) diberi sifat manusia yaitu 'berbisik'."
+      },
+      {
+        quote: "Dewi malam memancarkan sinar keemasannya menembus awan.",
+        answer: "metafora",
+        explanation: "Dewi malam adalah kiasan langsung untuk bulan."
+      },
+      {
+        quote: "Air matanya mengalir deras membanjiri lautan duka.",
+        answer: "hiperbola",
+        explanation: "Pernyataan membanjiri lautan sangat berlebihan."
+      },
+      {
+        quote: "Wajahnya yang tenang bersinar bagai rembulan di malam purnama.",
+        answer: "simile",
+        explanation: "Menggunakan kata pembanding eksplisit 'bagai'."
+      }
+    ];
+
+    // LEVEL 2B DATA: PUISI RUMPANG
+    const rumpangOptions = [
+      { text: "menelan bulat-bulat", correct: true, type: "Personifikasi/Metafora puitis" },
+      { text: "sangat banyak sekali", correct: false, type: "Kalimat biasa" },
+      { text: "ada di dekat meja", correct: false, type: "Kalimat biasa" }
+    ];
+
+    // INITIALIZATION & SCREEN SWITCHING
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-800 text-amber-100' : (type === 'error' ? 'bg-rose-900 text-amber-100' : 'bg-ink-navy text-parchment-100');
+      toast.className = `${bg} px-4 py-2.5 rounded-xl shadow-lg border border-ink-gold text-xs md:text-sm font-semibold flex items-center gap-2 transition duration-300 transform translate-y-2`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-ink-gold' : 'fa-circle-info'}"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function addScore(points) {
+      gameState.score += points;
+      document.getElementById('nav-score').innerText = gameState.score;
+    }
+
+    function updateLevelIndicator(levelNum, title) {
+      document.getElementById('level-progress-bar').classList.remove('hidden');
+      document.getElementById('level-badge').innerText = `Level ${levelNum}`;
+      document.getElementById('level-title-text').innerText = title;
+
+      const indicators = document.querySelectorAll('.step-indicator');
+      indicators.forEach((ind, idx) => {
+        if (idx < levelNum) {
+          ind.className = "step-indicator w-7 h-7 rounded-full flex items-center justify-center font-bold bg-ink-gold text-ink-navy shadow";
+        } else {
+          ind.className = "step-indicator w-7 h-7 rounded-full flex items-center justify-center font-bold bg-parchment-200 text-parchment-400";
+        }
+      });
+    }
+
+    // START ADVENTURE
+    function startAdventure(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-student-name').value.trim();
+      const sClass = document.getElementById('input-student-class').value.trim();
+
+      if (!name || !sClass) return;
+
+      gameState.studentName = name;
+      gameState.studentClass = sClass;
+
+      document.getElementById('nav-student-name').innerText = name;
+      document.getElementById('nav-player-stats').classList.remove('hidden');
+
+      // Switch screen
+      document.getElementById('screen-welcome').classList.add('hidden');
+      document.getElementById('screen-level1').classList.remove('hidden');
+
+      updateLevelIndicator(1, "Hutan Diksi & Imaji");
+      initLevel1A();
+      showToast(`Selamat berjuang, Pujangga ${name}!`, 'success');
+    }
+
+    // LEVEL 1A ENGINE
+    function initLevel1A() {
+      const grid = document.getElementById('lvl1A-grid');
+      grid.innerHTML = '';
+      
+      // Shuffle diksi bank
+      const shuffled = [...diksiBank].sort(() => 0.5 - Math.random());
+
+      shuffled.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.className = "p-3 bg-white hover:bg-amber-100 border-2 border-parchment-400 rounded-xl font-bold text-sm text-ink-navy transition flex items-center justify-between shadow-sm";
+        btn.innerHTML = `<span>${item.text}</span> <i class="fa-regular fa-circle text-parchment-300"></i>`;
+        
+        btn.onclick = () => {
+          if (btn.classList.contains('selected')) return;
+
+          if (item.puitis) {
+            playSound('correct');
+            btn.classList.add('selected', 'bg-emerald-100', 'border-emerald-600', 'text-emerald-900');
+            btn.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-600';
+            gameState.collectedDiksi.push(item.text);
+            addScore(25);
+            showToast(`+25 XP! Diksi Puitis: "${item.text}"`, 'success');
+          } else {
+            playSound('wrong');
+            btn.classList.add('selected', 'bg-rose-100', 'border-rose-400', 'text-rose-800');
+            btn.querySelector('i').className = 'fa-solid fa-circle-xmark text-rose-500';
+            showToast(`"${item.text}" adalah kata biasa/denotatif.`, 'error');
+          }
+
+          const count = gameState.collectedDiksi.length;
+          document.getElementById('lvl1A-counter').innerText = `${count} / 6 Diksi`;
+
+          if (count >= 6) {
+            const nextBtn = document.getElementById('btn-lvl1A-next');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextBtn.classList.add('bg-ink-burgundy', 'hover:bg-red-900', 'text-amber-100');
+            showToast("Semua diksi puitis berhasil dikumpulkan!", "success");
+          }
+        };
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function finishLvl1A() {
+      playSound('click');
+      document.getElementById('lvl1-phaseA').classList.add('hidden');
+      document.getElementById('lvl1-phaseB').classList.remove('hidden');
+      loadImajiQuestion(0);
+    }
+
+    // LEVEL 1B ENGINE (IMAJI)
+    function loadImajiQuestion(idx) {
+      if (idx >= imajiQuestions.length) {
+        // Level 1 Complete!
+        playSound('complete');
+        gameState.badges.push({ name: 'Pemetik Diksi', icon: 'fa-tree', desc: 'Menguasai Diksi Puitis & Pengindraan' });
+        showToast("Lencana 'Pemetik Diksi' Diraih!", "success");
+
+        // Move to Level 2
+        document.getElementById('screen-level1').classList.add('hidden');
+        document.getElementById('screen-level2').classList.remove('hidden');
+        updateLevelIndicator(2, "Lembah Majas");
+        loadMajasQuestion(0);
+        return;
+      }
+
+      gameState.imajiAnswered = idx;
+      const q = imajiQuestions[idx];
+      document.getElementById('imaji-curr-num').innerText = idx + 1;
+      document.getElementById('imaji-quote').innerText = `"${q.quote}"`;
+      document.getElementById('imaji-feedback').classList.add('hidden');
+    }
+
+    function checkImajiAnswer(chosenType) {
+      const q = imajiQuestions[gameState.imajiAnswered];
+      const feedback = document.getElementById('imaji-feedback');
+      feedback.classList.remove('hidden');
+
+      if (chosenType === q.type) {
+        playSound('correct');
+        addScore(30);
+        feedback.className = "p-3 rounded-lg text-sm mb-4 text-center font-semibold bg-emerald-100 text-emerald-900 border border-emerald-400";
+        feedback.innerText = `Jawaban Tepat! (+30 XP) ${q.hint}`;
+        setTimeout(() => loadImajiQuestion(gameState.imajiAnswered + 1), 1200);
+      } else {
+        playSound('wrong');
+        feedback.className = "p-3 rounded-lg text-sm mb-4 text-center font-semibold bg-rose-100 text-rose-900 border border-rose-300";
+        feedback.innerText = `Kurang tepat. Petunjuk: ${q.hint}`;
+      }
+    }
+
+    // LEVEL 2A ENGINE (MAJAS)
+    function loadMajasQuestion(idx) {
+      if (idx >= majasQuestions.length) {
+        // Phase 2A Done, Move to 2B
+        document.getElementById('lvl2-phaseA').classList.add('hidden');
+        document.getElementById('lvl2-phaseB').classList.remove('hidden');
+        initLvl2B();
+        return;
+      }
+
+      gameState.majasAnswered = idx;
+      const q = majasQuestions[idx];
+      document.getElementById('majas-curr-index').innerText = idx + 1;
+      document.getElementById('majas-quote-text').innerText = `"${q.quote}"`;
+    }
+
+    function checkMajasAnswer(chosenMajas) {
+      const q = majasQuestions[gameState.majasAnswered];
+      if (chosenMajas === q.answer) {
+        playSound('correct');
+        addScore(40);
+        gameState.collectedMajas.push(q.answer);
+        showToast(`Tepat Sekali! (+40 XP) ${q.explanation}`, 'success');
+        loadMajasQuestion(gameState.majasAnswered + 1);
+      } else {
+        playSound('wrong');
+        showToast(`Belum pas. Coba cermati definisi majasnya!`, 'error');
+      }
+    }
+
+    // LEVEL 2B ENGINE (PUISI RUMPANG)
+    function initLvl2B() {
+      const grid = document.getElementById('rumpang-options-grid');
+      grid.innerHTML = '';
+
+      rumpangOptions.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = "p-4 bg-white hover:bg-amber-100 border-2 border-parchment-400 rounded-xl text-left font-bold text-ink-navy transition";
+        btn.innerHTML = `<span class="text-sm font-serif italic text-ink-burgundy block mb-1">"${opt.text}"</span>
+                         <span class="text-xs text-parchment-400 font-sans block">${opt.type}</span>`;
+        
+        btn.onclick = () => {
+          if (opt.correct) {
+            playSound('correct');
+            addScore(50);
+            document.getElementById('rumpang-target').innerText = opt.text;
+            showToast("Puisi rumpang berhasil dilengkapi! (+50 XP)", "success");
+            
+            setTimeout(() => {
+              playSound('complete');
+              gameState.badges.push({ name: 'Master Metafora', icon: 'fa-wand-magic-sparkles', desc: 'Mahir Menggunakan Majas & Gaya Bahasa' });
+              showToast("Lencana 'Master Metafora' Diraih!", "success");
+
+              // Move to Level 3
+              document.getElementById('screen-level2').classList.add('hidden');
+              document.getElementById('screen-level3').classList.remove('hidden');
+              updateLevelIndicator(3, "Studio Pujangga");
+              initLevel3Studio();
+            }, 1200);
+          } else {
+            playSound('wrong');
+            showToast("Pilihan tersebut kurang puitis/memiliki makna biasa.", "error");
+          }
+        };
+
+        grid.appendChild(btn);
+      });
+    }
+
+    // LEVEL 3 ENGINE (STUDIO MENULIS)
+    function initLevel3Studio() {
+      // Set default theme button visual
+      setPoemTheme('Alam & Sunyi');
+
+      // Populate Quick Chips from collected Diksi & Majas
+      const chipsContainer = document.getElementById('quick-word-chips');
+      chipsContainer.innerHTML = '';
+
+      const allWords = [...new Set([...gameState.collectedDiksi, "Dewi Malam", "Gemuruh Sunyi", "Rintik Kenangan", "Cahaya Harapan"])];
+      
+      allWords.forEach(word => {
+        const chip = document.createElement('button');
+        chip.className = "px-2.5 py-1 bg-white hover:bg-ink-gold hover:text-ink-navy border border-parchment-400 rounded-full text-xs font-serif italic text-ink-navy transition shadow-sm";
+        chip.innerText = word;
+        chip.onclick = () => {
+          playSound('click');
+          insertWordToActiveBait(word);
+        };
+        chipsContainer.appendChild(chip);
+      });
+
+      // Set Author name
+      document.getElementById('preview-author').innerText = `Karya: ${gameState.studentName}`;
+      document.getElementById('preview-date').innerText = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+      
+      updatePoemPreview();
+    }
+
+    function setPoemTheme(themeName) {
+      playSound('click');
+      gameState.poemTheme = themeName;
+      document.getElementById('preview-theme-tag').innerText = `TEMA: ${themeName.toUpperCase()}`;
+
+      const btns = document.querySelectorAll('.btn-theme');
+      btns.forEach(b => {
+        if (b.innerText.includes(themeName)) {
+          b.className = "btn-theme p-3 rounded-xl border-2 border-ink-gold bg-amber-100 transition font-bold text-xs md:text-sm text-ink-navy shadow-sm";
+        } else {
+          b.className = "btn-theme p-3 rounded-xl border-2 border-parchment-300 bg-white hover:border-ink-gold transition font-bold text-xs md:text-sm text-ink-navy";
+        }
+      });
+    }
+
+    function insertWordToActiveBait(word) {
+      // Find currently focused textarea or default to bait1
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.id === 'poem-bait1' || activeEl.id === 'poem-bait2' || activeEl.id === 'poem-bait3' || activeEl.id === 'poem-title')) {
+        const start = activeEl.selectionStart;
+        const end = activeEl.selectionEnd;
+        const text = activeEl.value;
+        activeEl.value = text.substring(0, start) + word + text.substring(end);
+        activeEl.selectionStart = activeEl.selectionEnd = start + word.length;
+      } else {
+        const b1 = document.getElementById('poem-bait1');
+        b1.value += (b1.value ? ' ' : '') + word;
+      }
+      updatePoemPreview();
+    }
+
+    function updatePoemPreview() {
+      const title = document.getElementById('poem-title').value.trim() || 'Judul Puisi Anda';
+      const b1 = document.getElementById('poem-bait1').value.trim() || 'Bait 1 akan muncul di sini...';
+      const b2 = document.getElementById('poem-bait2').value.trim() || 'Bait 2 akan muncul di sini...';
+      const b3 = document.getElementById('poem-bait3').value.trim() || 'Bait 3 akan muncul di sini...';
+
+      document.getElementById('preview-title').innerText = title;
+      document.getElementById('preview-b1').innerText = b1;
+      document.getElementById('preview-b2').innerText = b2;
+      document.getElementById('preview-b3').innerText = b3;
+    }
+
+    function finishPoemCreation() {
+      const title = document.getElementById('poem-title').value.trim();
+      const b1 = document.getElementById('poem-bait1').value.trim();
+      const b2 = document.getElementById('poem-bait2').value.trim();
+      const b3 = document.getElementById('poem-bait3').value.trim();
+
+      if (!title || !b1 || !b2 || !b3) {
+        playSound('wrong');
+        showToast("Mohon lengkapi Judul dan ketiga Bait Puisi terlebih dahulu!", "error");
+        return;
+      }
+
+      playSound('complete');
+      addScore(100);
+
+      gameState.poemTitle = title;
+      gameState.bait1 = b1;
+      gameState.bait2 = b2;
+      gameState.bait3 = b3;
+
+      gameState.badges.push({ name: 'Pujangga Muda', icon: 'fa-feather-pointed', desc: 'Menerbitkan Karya Puisi Kreatif Utuh' });
+
+      // Render Final Certificate Screen
+      renderCertificateScreen();
+    }
+
+    // RENDER CERTIFICATE & ANALYSIS
+    function renderCertificateScreen() {
+      document.getElementById('level-progress-bar').classList.add('hidden');
+      document.getElementById('screen-level3').classList.add('hidden');
+      document.getElementById('screen-certificate').classList.remove('hidden');
+
+      document.getElementById('cert-student-name').innerText = gameState.studentName;
+      document.getElementById('cert-student-class').innerText = `Kelas: ${gameState.studentClass}`;
+      document.getElementById('cert-total-score').innerText = `${gameState.score} XP`;
+
+      // Render Badges
+      const badgesContainer = document.getElementById('cert-badges-grid');
+      badgesContainer.innerHTML = '';
+      gameState.badges.forEach(b => {
+        const badgeDiv = document.createElement('div');
+        badgeDiv.className = "badge-glow px-3 py-2 bg-ink-navy text-amber-200 border border-ink-gold rounded-xl flex items-center space-x-2 text-xs shadow";
+        badgeDiv.innerHTML = `<i class="fa-solid ${b.icon} text-ink-gold text-base"></i>
+                              <div class="text-left">
+                                <div class="font-bold text-white">${b.name}</div>
+                                <div class="text-[10px] text-parchment-300">${b.desc}</div>
+                              </div>`;
+        badgesContainer.appendChild(badgeDiv);
+      });
+
+      // Render Poem
+      document.getElementById('cert-poem-title').innerText = gameState.poemTitle;
+      document.getElementById('cert-poem-theme').innerText = `TEMA: ${gameState.poemTheme.toUpperCase()}`;
+      
+      const poemBox = document.getElementById('cert-poem-text');
+      poemBox.innerHTML = `
+        <p class="whitespace-pre-line text-slate-800">${gameState.bait1}</p>
+        <p class="whitespace-pre-line pt-2 text-slate-800">${gameState.bait2}</p>
+        <p class="whitespace-pre-line pt-2 text-slate-800">${gameState.bait3}</p>
+      `;
+
+      // Automated Poem Feedback Generator
+      const fullText = `${gameState.bait1} ${gameState.bait2} ${gameState.bait3}`;
+      let feedbackMsg = `Luar biasa, ${gameState.studentName}! Puisi berjudul "${gameState.poemTitle}" yang ber-tema ${gameState.poemTheme} telah memenuhi kaidah penulisan estetis Fase F. `;
+      
+      if (fullText.length > 100) {
+        feedbackMsg += "Karya ini kaya akan pengembangan bait, pemilihan diksi yang imajinatif, serta penyampaian emosi yang mengalir harmonis.";
+      } else {
+        feedbackMsg += "Bait tersusun dengan ringkas dan padat makna. Pertahankan dan perluas lagi pembendaharaan diksi puitismu!";
+      }
+
+      document.getElementById('analysis-feedback-text').innerText = feedbackMsg;
+      showToast("Selamat! Karya Puisi Anda Resmi Diterbitkan!", "success");
+    }
+
+    // UTILITY: COPY POEM TEXT
+    function copyPoemText() {
+      const fullPoem = `=== ${gameState.poemTitle.toUpperCase()} ===\nKarya: ${gameState.studentName} (${gameState.studentClass})\nTema: ${gameState.poemTheme}\n\n${gameState.bait1}\n\n${gameState.bait2}\n\n${gameState.bait3}\n\n-- Diterbitkan melalui Game Edukasi Pena Pujangga --`;
+
+      // Fallback copy logic for iframe restrictions using execCommand
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = fullPoem;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          playSound('correct');
+          showToast("Teks puisi berhasil disalin ke clipboard!", "success");
+        } else {
+          showToast("Gagal menyalin teks secara otomatis.", "error");
+        }
+      } catch (err) {
+        showToast("Gagal menyalin teks.", "error");
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    // RESET GAME
+    function resetGame() {
+      playSound('click');
+      gameState.score = 0;
+      gameState.currentLevel = 1;
+      gameState.collectedDiksi = [];
+      gameState.collectedMajas = [];
+      gameState.badges = [];
+
+      document.getElementById('nav-score').innerText = '0';
+      document.getElementById('screen-certificate').classList.add('hidden');
+      document.getElementById('screen-welcome').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
